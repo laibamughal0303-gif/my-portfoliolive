@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAIBA MUGHAL — Creative Designer & Web Developer Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Anton"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth Theme Morphing on Hero */
+    #heroShowcase {
+      transition: background 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+    }
+
+    /* Floating Graphic Centerpiece & Orbiting Shapes */
+    @keyframes floatGraphic {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+
+    @keyframes orbitA {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(12px, -16px) rotate(14deg); }
+    }
+
+    @keyframes orbitB {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-12px, 14px) rotate(-16deg); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .graphic-float {
+      animation: floatGraphic 4.8s ease-in-out infinite;
+    }
+
+    .orbit-a {
+      animation: orbitA 5.4s ease-in-out infinite;
+    }
+
+    .orbit-b {
+      animation: orbitB 6.2s ease-in-out infinite;
+    }
+
+    .spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .pop-animate {
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#F9F6F2] text-[#1A1315] selection:bg-[#E11D48] selection:text-white">
+
+  <!-- =========================================================
+       1. FULL-BLEED INTERACTIVE 7-WEBSITE HERO UNIVERSE
+       (Color-Morphing Showcase with Giant Watermark Typography)
+  ========================================================= -->
+  <section id="heroShowcase" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-5 sm:px-10 lg:px-14 py-6">
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 flex items-center justify-between gap-4">
+      <a href="#heroShowcase" class="flex items-center gap-2 font-extrabold tracking-widest text-xs sm:text-sm uppercase">
+        <span class="inline-block w-3 h-3 rounded-full bg-current"></span>
+        <span>LAIBA / PORTFOLIO</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase opacity-85">
+        <a href="#my-websites" class="hover:opacity-100 transition">My Websites (7)</a>
+        <a href="#cv-journey" class="hover:opacity-100 transition">CV & Education</a>
+        <a href="#skills-matrix" class="hover:opacity-100 transition">Skills</a>
+        <a href="#contact-footer" class="hover:opacity-100 transition">Hire Me</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#contact-footer" class="px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-current/25 backdrop-blur-md hover:scale-105 transition">
+          Contact Me
+        </a>
+      </div>
+    </header>
+
+    <!-- Giant Background Watermark Typography -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden z-0">
+      <h2 id="watermarkText" class="font-display text-[20vw] sm:text-[17vw] leading-[0.86] text-center uppercase tracking-tight opacity-20 transition-all duration-700 whitespace-pre-line">
+        ICE CREAM
+        UNIVERSE
+      </h2>
+    </div>
+
+    <!-- Center 3-Column Interactive Showcase -->
+    <div class="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8 my-auto py-8">
+
+      <!-- Left Column: Website Project Story, Stack Tags & Slide Counter -->
+      <div class="lg:col-span-4 space-y-4 text-left order-2 lg:order-1">
+        <p id="projectCode" class="text-[11px] font-extrabold tracking-[0.26em] uppercase opacity-75">
+          LIVE WEBSITE 01 / 07 • LAIBA MUGHAL
+        </p>
+
+        <h1 id="projectHeadline" class="font-display text-5xl sm:text-6xl xl:text-7xl uppercase leading-[0.94] tracking-tight">
+          SCOOP
+          UNIVERSE
+          WEB.
+        </h1>
+
+        <p id="projectDescription" class="text-sm sm:text-base leading-relaxed opacity-85 max-w-sm">
+          Interactive 6-flavor artisanal ice cream showcase with color-morphing themes, step-by-step craft storytelling, and live order bag.
+        </p>
+
+        <!-- Tech / Design Tags -->
+        <div id="techPills" class="flex flex-wrap gap-2 pt-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Slide Controls (Prev / Next + 01 / 07 Counter) -->
+        <div class="pt-4 flex items-center gap-4">
+          <button onclick="prevProject()" aria-label="Previous website" class="w-10 h-10 rounded-full border border-current/30 flex items-center justify-center hover:bg-current/10 transition cursor-pointer font-bold">
+            ←
+          </button>
+          <button onclick="nextProject()" aria-label="Next website" class="w-10 h-10 rounded-full border border-current/30 flex items-center justify-center hover:bg-current/10 transition cursor-pointer font-bold">
+            →
+          </button>
+          <div class="font-display text-2xl sm:text-3xl tracking-wider">
+            <span id="slideNumber">01</span><span class="text-sm font-sans opacity-60"> / 07</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Column: Floating Graphic Art & Interactive Preview Card -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center relative order-1 lg:order-2 py-4">
+        <div id="graphicStage" class="relative w-64 sm:w-80 h-80 sm:h-96 flex items-center justify-center">
+          <!-- Dynamic Custom Vector Graphic Art Rendered Here -->
+          <div id="graphicArtwork" class="w-full h-full flex items-center justify-center graphic-float"></div>
+        </div>
+
+        <div class="mt-3 flex items-center gap-2.5">
+          <a id="heroLiveBtn" href="https://laibamughal0303-gif.github.io/ice-cream-website/" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-widest shadow-lg hover:scale-105 active:scale-95 transition bg-white text-[#1A1315]">
+            Visit Live Site ↗
+          </a>
+          <button onclick="copyCurrentUrl()" class="px-4 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider border border-current/30 backdrop-blur-md hover:bg-white/15 transition cursor-pointer">
+            Copy Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: All 7 Live Websites Switcher + CV Snapshot -->
+      <div class="lg:col-span-4 flex flex-col lg:items-end justify-between gap-5 order-3">
+        <!-- Quick Website Switcher Pills -->
+        <div class="flex flex-wrap lg:flex-col gap-1.5">
+          <button onclick="selectProject(0)" data-idx="0" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            01 • Ice Cream Website
+          </button>
+          <button onclick="selectProject(1)" data-idx="1" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            02 • Food Restaurant
+          </button>
+          <button onclick="selectProject(2)" data-idx="2" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            03 • Brand Portfolio
+          </button>
+          <button onclick="selectProject(3)" data-idx="3" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            04 • Space Portfolio
+          </button>
+          <button onclick="selectProject(4)" data-idx="4" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            05 • My Portfolio 28
+          </button>
+          <button onclick="selectProject(5)" data-idx="5" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            06 • Website Portfolio
+          </button>
+          <button onclick="selectProject(6)" data-idx="6" class="project-tab px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-current/25 text-left transition cursor-pointer">
+            07 • Laiba Portfolio
+          </button>
+        </div>
+
+        <!-- CV Identity Note -->
+        <div class="rounded-2xl border border-current/20 backdrop-blur-md p-4 max-w-xs text-xs space-y-1 bg-white/10">
+          <p class="font-extrabold uppercase tracking-wider">Laiba Mughal • Graphic & Web</p>
+          <p class="opacity-85 leading-relaxed" id="cvSummaryNote">
+            BS Computer Science student blending Adobe Photoshop, Illustrator & Canva artistry with clean HTML, CSS, JavaScript & Python web interfaces.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Progress Dots -->
+    <div class="relative z-20 flex items-center justify-between text-[11px] font-bold uppercase tracking-widest opacity-75">
+      <span>Scroll for CV & all 7 live websites</span>
+      <div class="flex items-center gap-2" id="heroDots"></div>
+      <span>Lahore, Pakistan</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CV STORYTELLING SECTION (STEP-BY-STEP EDITORIAL CARDS)
+       (About Me + Education & COTHM Certificate + Core Skills)
+  ========================================================= -->
+  <section id="cv-journey" class="py-20 sm:py-28 px-5 sm:px-10 max-w-7xl mx-auto space-y-20">
+
+    <!-- Block 01: About Laiba Mughal -->
+    <div class="reveal rounded-3xl bg-[#F8C4CE] text-[#5C1224] p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 shadow-xl overflow-hidden relative">
+      <div class="lg:col-span-7 space-y-4 z-10">
+        <span class="text-xs font-extrabold uppercase tracking-[0.28em] opacity-75">PROFILE & OBJECTIVE</span>
+        <h2 class="font-display text-5xl sm:text-7xl uppercase leading-none text-[#A61C3C]">
+          LAIBA MUGHAL
+        </h2>
+        <p class="text-sm sm:text-base font-medium max-w-xl opacity-90 leading-relaxed">
+          Creative Graphic Designer & Front-End Web Developer pursuing a <strong>BS in Computer Science</strong>. Passionate about turning visual concepts into responsive, high-impact websites, cohesive brand identities, and engaging digital graphics.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/75 text-[#5C1224] text-xs font-extrabold uppercase tracking-wider">Graphic Design</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/75 text-[#5C1224] text-xs font-extrabold uppercase tracking-wider">Front-End Web</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/75 text-[#5C1224] text-xs font-extrabold uppercase tracking-wider">7 Live Websites</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/75 text-[#5C1224] text-xs font-extrabold uppercase tracking-wider">English & Urdu</span>
+        </div>
+      </div>
+
+      <!-- Custom Geometric Graphic Badge -->
+      <div class="lg:col-span-5 flex justify-center z-10">
+        <div class="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center">
+          <svg viewBox="0 0 260 260" class="w-full h-full spin-slow" aria-hidden="true">
+            <defs>
+              <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A61C3C" />
+                <stop offset="100%" stop-color="#E11D48" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="115" fill="none" stroke="#A61C3C" stroke-width="2" stroke-dasharray="8 8" />
+            <circle cx="130" cy="130" r="92" fill="url(#badgeGrad)" opacity="0.15" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+            <span class="font-display text-5xl sm:text-6xl text-[#A61C3C] leading-none">LM</span>
+            <span class="mt-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#5C1224]">DESIGN + CODE</span>
+            <span class="mt-1 text-[10px] font-bold uppercase tracking-widest opacity-75">BSCS • COTHM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 02: Education & Professional Certification (4 Pedestal Cards) -->
+    <div class="reveal rounded-3xl bg-[#ECE8E3] text-[#1F1A1C] p-8 sm:p-14 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-black/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#C81E45]">ACADEMIC & CERTIFICATION</span>
+          <h3 class="font-display text-4xl sm:text-6xl uppercase leading-none mt-1">
+            EDUCATION & CREDENTIALS
+          </h3>
+        </div>
+        <p class="text-sm opacity-75 max-w-sm">
+          Strong computer science foundation paired with hands-on graphic design certification.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
+        <!-- Card 1: BSCS -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs border border-black/5 flex flex-col justify-between hover:-translate-y-1.5 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F8C4CE] text-[#5C1224] text-[10px] font-extrabold uppercase tracking-wider">Degree • Ongoing</span>
+            <h4 class="font-display text-2xl uppercase mt-4 leading-tight">BS Computer Science</h4>
+            <p class="text-xs font-bold text-neutral-600 mt-2">Bachelor of Science in Computer Science (BSCS)</p>
+          </div>
+          <p class="text-[11px] font-semibold text-neutral-500 mt-4 pt-3 border-t border-neutral-100">
+            Programming, Web Technologies & Software Fundamentals
+          </p>
+        </div>
+
+        <!-- Card 2: Intermediate -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs border border-black/5 flex flex-col justify-between hover:-translate-y-1.5 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#E3F1B8] text-[#25360B] text-[10px] font-extrabold uppercase tracking-wider">Intermediate</span>
+            <h4 class="font-display text-2xl uppercase mt-4 leading-tight">Punjab College</h4>
+            <p class="text-xs font-bold text-neutral-600 mt-2">Higher Secondary Education (ICS / FSc)</p>
+          </div>
+          <p class="text-[11px] font-semibold text-neutral-500 mt-4 pt-3 border-t border-neutral-100">
+            Analytical Problem Solving & Computing Foundations
+          </p>
+        </div>
+
+        <!-- Card 3: Matriculation -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs border border-black/5 flex flex-col justify-between hover:-translate-y-1.5 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#FEF08A] text-[#4A1D05] text-[10px] font-extrabold uppercase tracking-wider">Matriculation</span>
+            <h4 class="font-display text-2xl uppercase mt-4 leading-tight">Scholar Public School</h4>
+            <p class="text-xs font-bold text-neutral-600 mt-2">Secondary School Certificate (Science)</p>
+          </div>
+          <p class="text-[11px] font-semibold text-neutral-500 mt-4 pt-3 border-t border-neutral-100">
+            Mathematics, Science & Computer Studies
+          </p>
+        </div>
+
+        <!-- Card 4: COTHM Certificate -->
+        <div class="rounded-2xl bg-[#1A1315] text-white p-6 shadow-md flex flex-col justify-between hover:-translate-y-1.5 transition">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#E11D48] text-white text-[10px] font-extrabold uppercase tracking-wider">Certified</span>
+            <h4 class="font-display text-2xl uppercase mt-4 leading-tight text-[#FFDCE3]">Graphic Design Certificate</h4>
+            <p class="text-xs font-bold text-neutral-300 mt-2">COTHM (College of Tourism & Hotel Management)</p>
+          </div>
+          <p class="text-[11px] font-semibold text-neutral-400 mt-4 pt-3 border-t border-white/10">
+            Adobe Photoshop, Illustrator, Branding & Visual Layout
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 03: Skills & Tools Matrix -->
+    <div id="skills-matrix" class="reveal rounded-3xl bg-[#F3ECE6] text-[#1A1315] p-8 sm:p-14 border border-black/5 space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#D92648]">TOOLKIT & CAPABILITIES</span>
+        <h3 class="font-display text-5xl sm:text-7xl uppercase leading-none mt-1">
+          DESIGN & TECH SKILLS
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Graphic Design Tools -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-2xl uppercase text-[#D92648]">Graphic Design</h4>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">Creative</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Adobe Photoshop</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Adobe Illustrator</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Canva Pro</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Brand Identity</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Social Media Creatives</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">UI Visual Layout</span>
+          </div>
+        </div>
+
+        <!-- Programming & Web Development -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-2xl uppercase text-[#7C3AED]">Web & Programming</h4>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700">Code</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">HTML5</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">CSS3 / Tailwind</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">C++</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Python</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">GitHub Pages</span>
+          </div>
+        </div>
+
+        <!-- Productivity, Soft Skills & Languages -->
+        <div class="rounded-2xl bg-white p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-2xl uppercase text-[#25360B]">Soft Skills & Office</h4>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-lime-50 text-lime-800">Core</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">MS Word / Excel / PPT</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Creative Thinking</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Communication</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Time Management</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">Teamwork</span>
+            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 text-xs font-bold">English & Urdu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. MY WEBSITES — ALL 7 LIVE PROJECTS LINEUP
+       (Color-Coded Cards with Preview in Hero & Visit Live Site)
+  ========================================================= -->
+  <section id="my-websites" class="py-16 sm:py-24 px-5 sm:px-10 bg-white">
+    <div class="max-w-7xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <p class="text-xs font-extrabold uppercase tracking-[0.3em] text-[#E11D48]">LIVE DEPLOYED PORTFOLIO</p>
+        <h2 class="font-display text-5xl sm:text-7xl md:text-8xl uppercase leading-none text-[#D91E48] mt-1">
+          MY WEBSITES • 07 LIVE
+        </h2>
+        <p class="text-sm text-neutral-600 max-w-xl mx-auto mt-3">
+          Click <strong>Preview Stage</strong> to morph the hero showcase into that website's universe, or click <strong>Open Live ↗</strong> to visit the live site.
+        </p>
+      </div>
+
+      <div id="websitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CONTACT & HIRE ME FOOTER
+  ========================================================= -->
+  <footer id="contact-footer" class="bg-[#F9DDE2] text-[#4A0E1C] pt-16 pb-12 px-5 sm:px-10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#C81E45]">
+        OPEN FOR GRAPHIC DESIGN & FRONT-END ROLES
+      </p>
+      <h2 class="font-display text-[14vw] sm:text-[10vw] leading-[0.88] uppercase text-[#D91E48] mt-2">
+        LET'S CREATE
+        TOGETHER
+      </h2>
+
+      <div class="mt-10 pt-8 border-t border-[#4A0E1C]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Direct Contact Buttons (Phone & Email from CV) -->
+        <div class="lg:col-span-6 space-y-3">
+          <p class="text-xs font-extrabold uppercase tracking-wider">Direct Contact Details</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="tel:03285597826" class="px-5 py-2.5 rounded-full bg-[#D91E48] text-white text-xs font-extrabold uppercase tracking-wider hover:brightness-110 transition">
+              Call: 0328-5597826
+            </a>
+            <a href="mailto:amjadanwar89890@gmail.com" class="px-5 py-2.5 rounded-full bg-white text-[#4A0E1C] text-xs font-extrabold tracking-wider border border-[#D91E48]/25 hover:bg-rose-50 transition">
+              amjadanwar89890@gmail.com
+            </a>
+            <button onclick="copyContactEmail()" class="px-4 py-2.5 rounded-full border border-[#4A0E1C]/30 text-xs font-extrabold uppercase tracking-wider hover:bg-white/40 transition cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Jump Links -->
+        <div class="lg:col-span-3 flex flex-wrap gap-5 text-xs font-bold uppercase tracking-wider">
+          <a href="#heroShowcase" class="hover:text-[#D91E48]">Top Stage</a>
+          <a href="#my-websites" class="hover:text-[#D91E48]">7 Websites</a>
+          <a href="#cv-journey" class="hover:text-[#D91E48]">CV</a>
+        </div>
+
+        <!-- Creator Credit -->
+        <div class="lg:col-span-3 lg:text-right text-xs font-semibold opacity-85">
+          <p class="font-extrabold text-[#9F1239]">LAIBA MUGHAL</p>
+          <p class="mt-0.5">Graphic Designer & Front-End Developer</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="rounded-full bg-[#1A1315] text-white px-5 py-2.5 text-xs font-bold tracking-wider shadow-xl">
+      <span id="toastMsg">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    // All 7 Live Websites with Distinct Color Universes & Custom Graphic Art
+    const projects = [
+      {
+        id: '01',
+        name: 'Ice Cream Website',
+        watermark: 'ICE CREAM\nUNIVERSE',
+        headline: 'SCOOP\nUNIVERSE\nWEB.',
+        description: 'Interactive 6-flavor artisanal ice cream showcase with color-morphing backgrounds, step-by-step craft storytelling, and live order bag.',
+        tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'UI Motion'],
+        url: 'https://laibamughal0303-gif.github.io/ice-cream-website/',
+        bg: 'radial-gradient(circle at 52% 45%, #FFDCE3 0%, #F7A8B8 55%, #EB7F96 100%)',
+        textColor: '#591122',
+        accent: '#D91E48',
+        graphicType: 'scoop'
+      },
+      {
+        id: '02',
+        name: 'Food Restaurant',
+        watermark: 'CULINARY\nRESTAURANT',
+        headline: 'GOURMET\nDINING\nEXPERIENCE.',
+        description: 'Appetizing restaurant web experience with curated menu categories, chef specials, table reservation flow, and warm editorial styling.',
+        tags: ['Responsive UI', 'Menu Layout', 'CSS3', 'JavaScript'],
+        url: 'https://laibamughal0303-gif.github.io/food-resturant/',
+        bg: 'radial-gradient(circle at 52% 45%, #FEF08A 0%, #FACC15 55%, #EA580C 100%)',
+        textColor: '#4A1D05',
+        accent: '#B45309',
+        graphicType: 'culinary'
+      },
+      {
+        id: '03',
+        name: 'Brand Portfolio',
+        watermark: 'BRAND\nIDENTITY',
+        headline: 'VISUAL\nBRAND\nSYSTEMS.',
+        description: 'Brand identity and graphic showcase highlighting typography hierarchies, color palettes, logo marks, and campaign presentation.',
+        tags: ['Illustrator', 'Photoshop', 'Branding', 'Web Design'],
+        url: 'https://laibamughal0303-gif.github.io/brand-portfolio/',
+        bg: 'radial-gradient(circle at 52% 45%, #593322 0%, #2D170E 60%, #170B06 100%)',
+        textColor: '#FDE8D7',
+        accent: '#F59E0B',
+        graphicType: 'brand'
+      },
+      {
+        id: '04',
+        name: 'Space Portfolio',
+        watermark: 'COSMIC\nPORTFOLIO',
+        headline: 'BEYOND\nTHE\nHORIZON.',
+        description: 'Cosmic-themed interactive portfolio featuring deep-space gradients, orbital animations, and immersive project storytelling.',
+        tags: ['Animation', 'Dark Theme', 'JavaScript', 'Creative UI'],
+        url: 'https://laibamughal0303-gif.github.io/space-porfolio/',
+        bg: 'radial-gradient(circle at 52% 45%, #DDD6FE 0%, #7C3AED 55%, #3B0764 100%)',
+        textColor: '#F5F3FF',
+        accent: '#A78BFA',
+        graphicType: 'space'
+      },
+      {
+        id: '05',
+        name: 'My Portfolio 28',
+        watermark: 'CREATIVE\nSTUDIO 28',
+        headline: 'MODERN\nCREATIVE\nSHOWCASE.',
+        description: 'Clean multi-section portfolio architecture built to present creative design work, technical capabilities, and contact pathways.',
+        tags: ['HTML5', 'CSS Grid', 'Canva', 'Responsive'],
+        url: 'https://laibamughal0303-gif.github.io/my.portfolio28/',
+        bg: 'radial-gradient(circle at 52% 45%, #E3F1B8 0%, #B7D36B 58%, #8FB23E 100%)',
+        textColor: '#25360B',
+        accent: '#3F6212',
+        graphicType: 'studio'
+      },
+      {
+        id: '06',
+        name: 'Website Portfolio',
+        watermark: 'WEB\nDEVELOPER',
+        headline: 'FRONT-END\nCRAFT &\nCODE.',
+        description: 'Structured front-end developer showcase emphasizing clean code, intuitive user navigation, and cross-device adaptability.',
+        tags: ['Front-End', 'JavaScript', 'UI/UX', 'GitHub Pages'],
+        url: 'https://laibamughal0303-gif.github.io/website-portfolio/',
+        bg: 'radial-gradient(circle at 52% 45%, #BAE6FD 0%, #38BDF8 55%, #0369A1 100%)',
+        textColor: '#082F49',
+        accent: '#0284C7',
+        graphicType: 'code'
+      },
+      {
+        id: '07',
+        name: 'Laiba Portfolio',
+        watermark: 'LAIBA\nMUGHAL',
+        headline: 'SIGNATURE\nPERSONAL\nPORTFOLIO.',
+        description: 'Personal flagship portfolio combining graphic design aesthetics, academic milestones, and interactive project cards.',
+        tags: ['Personal Brand', 'Graphic Art', 'HTML/CSS', 'Portfolio'],
+        url: 'https://laibamughal0303-gif.github.io/laiba-portfolio/',
+        bg: 'radial-gradient(circle at 52% 45%, #FAF7F2 0%, #E5DDD3 60%, #CFC4B6 100%)',
+        textColor: '#231C18',
+        accent: '#BE123C',
+        graphicType: 'signature'
+      }
+    ];
+
+    let currentIdx = 0;
+    let autoPlayTimer = null;
+
+    // Generate Custom Vector Graphic Art Card for Each Project (No Stock/AI Photos)
+    function createGraphicArt(p, compact = false) {
+      const boxSize = compact ? 'w-40 h-44' : 'w-64 h-76 sm:w-72 sm:h-84';
+      const innerIcons = {
+        scoop: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <circle cx="110" cy="95" r="56" fill="#FFFFFF" fill-opacity="0.35" />
+            <circle cx="110" cy="95" r="42" fill="${p.accent}" />
+            <circle cx="96" cy="82" r="10" fill="#FFFFFF" fill-opacity="0.55" />
+            <polygon points="76,125 144,125 110,208" fill="#FDE68A" stroke="${p.textColor}" stroke-width="3" />
+            <line x1="90" y1="145" x2="130" y2="145" stroke="${p.textColor}" stroke-width="2" opacity="0.4" />
+            <line x1="98" y1="168" x2="122" y2="168" stroke="${p.textColor}" stroke-width="2" opacity="0.4" />
+          </svg>
+        `,
+        culinary: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <circle cx="110" cy="120" r="74" fill="#FFFFFF" fill-opacity="0.3" />
+            <circle cx="110" cy="120" r="54" fill="none" stroke="${p.textColor}" stroke-width="3" stroke-dasharray="6 6" />
+            <circle cx="110" cy="120" r="34" fill="${p.accent}" />
+            <path d="M72 64 L72 176 M64 64 L64 96 M80 64 L80 96" stroke="${p.textColor}" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M150 64 L150 176 M150 64 C162 76 162 98 150 108" stroke="${p.textColor}" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          </svg>
+        `,
+        brand: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <rect x="44" y="48" width="132" height="144" rx="22" fill="#FFFFFF" fill-opacity="0.14" stroke="${p.textColor}" stroke-width="2.5" />
+            <polygon points="110,72 152,146 68,146" fill="none" stroke="${p.accent}" stroke-width="4" />
+            <circle cx="110" cy="122" r="18" fill="${p.textColor}" />
+            <rect x="74" y="162" width="72" height="8" rx="4" fill="${p.accent}" />
+          </svg>
+        `,
+        space: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <circle cx="110" cy="120" r="46" fill="${p.accent}" />
+            <ellipse cx="110" cy="120" rx="88" ry="26" transform="rotate(-22 110 120)" fill="none" stroke="#FFFFFF" stroke-width="3.5" />
+            <circle cx="174" cy="88" r="9" fill="#FDE047" />
+            <circle cx="48" cy="154" r="6" fill="#FFFFFF" />
+            <circle cx="152" cy="176" r="5" fill="#DDD6FE" />
+          </svg>
+        `,
+        studio: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <rect x="42" y="54" width="62" height="62" rx="16" fill="${p.textColor}" />
+            <rect x="116" y="54" width="62" height="62" rx="31" fill="#FFFFFF" fill-opacity="0.55" />
+            <rect x="42" y="128" width="62" height="62" rx="31" fill="${p.accent}" />
+            <rect x="116" y="128" width="62" height="62" rx="16" fill="none" stroke="${p.textColor}" stroke-width="3.5" />
+          </svg>
+        `,
+        code: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <rect x="34" y="56" width="152" height="128" rx="20" fill="#FFFFFF" fill-opacity="0.32" stroke="${p.textColor}" stroke-width="3" />
+            <polyline points="86,102 64,120 86,138" fill="none" stroke="${p.textColor}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="134,102 156,120 134,138" fill="none" stroke="${p.textColor}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="118" y1="94" x2="102" y2="146" stroke="${p.accent}" stroke-width="4.5" stroke-linecap="round" />
+          </svg>
+        `,
+        signature: `
+          <svg viewBox="0 0 220 240" class="w-full h-full">
+            <circle cx="110" cy="120" r="72" fill="none" stroke="${p.textColor}" stroke-width="2.5" stroke-dasharray="10 6" />
+            <polygon points="110,54 126,98 172,102 136,130 148,176 110,150 72,176 84,130 48,102 94,98" fill="${p.accent}" fill-opacity="0.85" />
+            <circle cx="110" cy="120" r="20" fill="#FFFFFF" />
+          </svg>
+        `
+      };
+
+      return `
+        <div class="${boxSize} rounded-[2.25rem] p-4 flex flex-col items-center justify-between shadow-[0_26px_45px_rgba(0,0,0,0.22)] border-2 border-current/20 backdrop-blur-md bg-white/15 pop-animate relative overflow-hidden">
+          <div class="w-full flex items-center justify-between text-[10px] font-extrabold uppercase tracking-widest opacity-80">
+            <span>LM • ${p.id}</span>
+            <span>LIVE</span>
+          </div>
+          <div class="w-full flex-1 flex items-center justify-center">
+            ${innerIcons[p.graphicType] || innerIcons.signature}
+          </div>
+          <div class="w-full text-center">
+            <span class="font-display text-lg sm:text-xl uppercase tracking-wide">${p.name}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHero(idx) {
+      currentIdx = (idx + projects.length) % projects.length;
+      const p = projects[currentIdx];
+
+      const hero = document.getElementById('heroShowcase');
+      hero.style.background = p.bg;
+      hero.style.color = p.textColor;
+
+      document.getElementById('watermarkText').textContent = p.watermark;
+      document.getElementById('projectCode').textContent = `LIVE WEBSITE ${p.id} / 07 • LAIBA MUGHAL`;
+      document.getElementById('projectHeadline').innerText = p.headline;
+      document.getElementById('projectDescription').textContent = p.description;
+      document.getElementById('slideNumber').textContent = p.id;
+      document.getElementById('heroLiveBtn').href = p.url;
+
+      // Tags
+      document.getElementById('techPills').innerHTML = p.tags
+        .map(tag => `<span class="px-3 py-1 rounded-full text-[11px] font-bold border border-current/25 bg-white/15 backdrop-blur-xs">${tag}</span>`)
+        .join('');
+
+      // Custom Graphic Art Card
+      document.getElementById('graphicArtwork').innerHTML = createGraphicArt(p, false);
+
+      // Update active tab styling
+      document.querySelectorAll('.project-tab').forEach((btn, i) => {
+        if (i === currentIdx) {
+          btn.style.backgroundColor = p.textColor;
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'inherit';
+        }
+      });
+
+      // Update bottom dots
+      document.getElementById('heroDots').innerHTML = projects
+        .map((_, i) => `<button onclick="selectProject(${i})" aria-label="Website ${i + 1}" class="h-2 rounded-full transition-all cursor-pointer ${i === currentIdx ? 'w-6 bg-current' : 'w-2 bg-current/35'}"></button>`)
+        .join('');
+    }
+
+    function selectProject(idx) {
+      renderHero(idx);
+      resetAutoPlay();
+    }
+
+    function nextProject() {
+      renderHero(currentIdx + 1);
+      resetAutoPlay();
+    }
+
+    function prevProject() {
+      renderHero(currentIdx - 1);
+      resetAutoPlay();
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = setInterval(() => {
+        renderHero(currentIdx + 1);
+      }, 5400);
+    }
+
+    // Render All 7 Websites Grid
+    function renderWebsitesGrid() {
+      const grid = document.getElementById('websitesGrid');
+      grid.innerHTML = projects.map((p, idx) => `
+        <div class="rounded-3xl p-5 flex flex-col items-center text-center justify-between transition-all duration-300 hover:-translate-y-2 shadow-sm border border-black/5" style="background: ${p.bg}; color: ${p.textColor};">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-80">PROJECT ${p.id} / 07</span>
+          <div class="my-4 flex items-center justify-center">
+            ${createGraphicArt(p, true)}
+          </div>
+          <div class="w-full">
+            <h3 class="font-display text-2xl uppercase tracking-tight leading-none">${p.name}</h3>
+            <p class="text-[11px] opacity-80 mt-1.5 line-clamp-2">${p.description}</p>
+            <div class="mt-4 flex items-center justify-center gap-2">
+              <button onclick="previewInHero(${idx})" class="px-3 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-current/30 hover:bg-white/20 transition cursor-pointer">
+                Preview Stage
+              </button>
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white text-[#1A1315] hover:scale-105 transition">
+                Open Live ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function previewInHero(idx) {
+      selectProject(idx);
+      document.getElementById('heroShowcase').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Copy Helpers (Using execCommand fallback for iframe safety)
+    function copyTextFallback(text, successMessage) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy link');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyCurrentUrl() {
+      const p = projects[currentIdx];
+      copyTextFallback(p.url, `Copied ${p.name} live link!`);
+    }
+
+    function copyContactEmail() {
+      copyTextFallback('amjadanwar89890@gmail.com', 'Copied email: amjadanwar89890@gmail.com');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+
+    // Touch Swipe Support on Hero
+    let touchStartX = 0;
+    const heroEl = document.getElementById('heroShowcase');
+    heroEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroEl.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextProject();
+        else prevProject();
+      }
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Init
+    renderHero(0);
+    renderWebsitesGrid();
+    resetAutoPlay();
+  </script>
+</body>
+</html>
